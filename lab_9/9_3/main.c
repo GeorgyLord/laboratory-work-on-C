@@ -1,9 +1,8 @@
-#include <stdio.h>
-#include <stddef.h>
-// #include <string.h>
-// #include <stdbool.h>
 #include "constants.h"
 #include "functions.h"
+#include "io.h"
+#include <stdio.h>
+
 
 int main(void)
 {
