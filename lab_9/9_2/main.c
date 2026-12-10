@@ -9,25 +9,43 @@ int main(void)
 {
     int rc = OK;
     char str[STRING_MAX_LEN + 1] = "", str_copy[STRING_MAX_LEN + 1] = "";
-    size_t size_str = 0;
     size_t count_strings = 0;
     size_t count_start_equal_end = 0;
 
-    while ((rc = input_string(str, STRING_MAX_LEN, &size_str)) == OK &&
-           (strncpy(str_copy, str, STRING_MAX_LEN)) &&
-           (strncmp(lower(str_copy, STRING_MAX_LEN), "stop", STRING_MAX_LEN) != 0))
+    bool flag = true;
+
+    while (flag)
     {
-        count_strings++;
-#ifdef DEBUG
-        printf("STR (%zu) = [%s]\n", size_str, str);
-#endif
-        if (size_str >= STRING_MAX_LEN || size_str == 0)
+        if (fgets(str, STRING_MAX_LEN + 1, stdin) == NULL)
         {
+            flag = false;
             rc = ERROR_INPUT;
         }
-        else if (str[0] == str[size_str - 1] && is_lat_char(str[0]) == true)
+        else
         {
-            count_start_equal_end++;
+            str[strlen(str) - 1] = '\0';
+            strncpy(str_copy, str, STRING_MAX_LEN);
+#ifdef DEBUG
+            printf("STR (%zu) = [%s]  (%d)\n", strlen(str), str, strncmp(str, "STOP", STRING_MAX_LEN));
+#endif
+            if (strncmp(lower(str_copy, STRING_MAX_LEN), "stop", STRING_MAX_LEN) == 0)
+            {
+                flag = false;
+#ifdef DEBUG
+                printf("flag = false\n");
+#endif
+            }
+            else
+            {
+                count_strings++;
+                if (strlen(str) > 0 && str[0] == str[strlen(str) - 1] && is_lat_char(str[0]) == true)
+                {
+                    count_start_equal_end++;
+#ifdef DEBUG
+                    printf("count_start_equal_end++\n");
+#endif
+                }
+            }
         }
     }
 

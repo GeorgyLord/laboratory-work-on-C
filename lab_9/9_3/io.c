@@ -6,7 +6,6 @@
 #include "constants.h"
 // #include "functions.h"
 
-
 // Вывод ошибок по коду
 void print_error(int rc)
 {
@@ -20,16 +19,16 @@ void print_error(int rc)
     }
 }
 
-// вводит строки
+// вводит строки через getchar
 int input_string(char *str, const size_t max_size_string, size_t *count_input_char)
 {
     char temp_char;
     *count_input_char = 0;
     while ((temp_char = getchar()) != '\n' && temp_char != EOF)
     {
-        #ifdef DEBUG
-                printf("char = [%c]\n", temp_char);
-        #endif
+#ifdef DEBUG
+        printf("char = [%c]\n", temp_char);
+#endif
         if (*count_input_char + 1 < max_size_string)
         {
             str[*count_input_char] = temp_char;
@@ -44,9 +43,9 @@ int input_string(char *str, const size_t max_size_string, size_t *count_input_ch
     {
         str[max_size_string] = '\0';
     }
-    #ifdef DEBUG
-        printf("[input_string] RETURN: %d\n", temp_char == EOF ? ERROR_INPUT : OK);
-    #endif
+#ifdef DEBUG
+    printf("[input_string] RETURN: %d\n", temp_char == EOF ? ERROR_INPUT : OK);
+#endif
     return temp_char == EOF ? ERROR_INPUT : OK;
 }
 
@@ -54,27 +53,44 @@ int input_string(char *str, const size_t max_size_string, size_t *count_input_ch
 int input_3_strings(char *str1, char *str2, char *str3)
 {
     int rc = OK;
-    size_t count_input_char = 0;
 
-    rc = input_string(str1, MAX_LEN_STRING * MAX_LEN_STRING, &count_input_char);
-#ifdef DEBUG
-    printf("RC = %d count_chars = %zu\n", rc, count_input_char);
-#endif
-    if (count_input_char == 0)
+    if (fgets(str1, MAX_LEN_STRING + 1, stdin) == NULL)
     {
-        rc = EMPTY_STRING;
+        rc = ERROR_INPUT;
     }
-    if (rc == OK)
+    else
     {
-        rc = input_string(str2, MAX_LEN_STRING, &count_input_char);
-        if (count_input_char == 0)
+        str1[strlen(str1) - 1] = '\0';
+        if (strlen(str1) == 0)
         {
             rc = EMPTY_STRING;
         }
     }
     if (rc == OK)
     {
-        rc = input_string(str3, MAX_LEN_STRING, &count_input_char);
+        if (fgets(str2, MAX_LEN_STRING + 1, stdin) == NULL)
+        {
+            rc = ERROR_INPUT;
+        }
+        else
+        {
+            str2[strlen(str2) - 1] = '\0';
+            if (strlen(str2) == 0)
+            {
+                rc = EMPTY_STRING;
+            }
+        }
+    }
+    if (rc == OK)
+    {
+        if (fgets(str3, MAX_LEN_STRING + 1, stdin) == NULL)
+        {
+            rc = ERROR_INPUT;
+        }
+        else
+        {
+            str3[strlen(str3) - 1] = '\0';
+        }
     }
     return rc;
 }
@@ -94,4 +110,3 @@ void print_string(const char *str)
         printf("'%s'\n", str);
     }
 }
-
