@@ -4,6 +4,12 @@
 
 # gcc -std=c99 -Wall -Werror -Wpedantic -Wextra -DDEBUG lab_9/9_3/main.c lab_9/9_3/functions.c lab_9/9_3/io.c -o out.exe
 
-LAB=lab_9
-TASK=9_10
-gcc -std=c99 -Wall -Werror -Wpedantic -Wextra -DDEBUG $LAB/$TASK/main.c -o out.exe && ./out.exe
+LAB=lab_10
+TASK=10_1
+
+params="-std=c99 -Wall -Werror -Wpedantic -Wextra -DDEBUG -Wfloat-equal"
+
+gcc $params $LAB/$TASK/main.c -c
+gcc $params $LAB/$TASK/io.c -c
+gcc $params $LAB/$TASK/functions.c -c
+gcc main.o io.o functions.o -o out.exe && ./out.exe
